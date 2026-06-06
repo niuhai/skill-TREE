@@ -1,0 +1,7 @@
+{
+  "port": 7890,
+  "scan_paths": [],
+  "theme": {
+    "primary": "#3b82f6"
+  }
+}

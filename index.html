@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌳 Skill Tree - 技能树管理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">🌳 Skill Tree</div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="searchInput" placeholder="搜索 Skill 名称、中文名、描述..." autocomplete="off">
+    <span class="search-stats" id="searchStats">0 / 0</span>
+  </div>
+  <div class="view-toggle" id="viewToggle">
+    <button class="view-btn active" data-view="treemap" title="矩形树图">▦</button>
+    <button class="view-btn" data-view="list" title="列表视图">☰</button>
+    <button class="view-btn" data-view="graph" title="图谱视图">◉</button>
+  </div>
+  <div class="source-filter" id="sourceFilter">
+    <button class="source-btn active" data-source="all">全部</button>
+    <button class="source-btn" data-source="favorites">收藏</button>
+    <button class="source-btn" data-source="Trae预装">预装</button>
+    <button class="source-btn" data-source="自定义">自定义</button>
+  </div>
+  <div class="toolbar">
+    <button class="btn" id="btnReport">📊 健康度</button>
+  </div>
+</div>
+
+<div class="main" id="mainLayout">
+  <div class="treemap-panel" id="treemapPanel"></div>
+  <div class="tree-panel" id="treePanel"></div>
+  <div class="preview-panel" id="previewPanel">
+    <div class="preview-empty">
+      <div class="preview-empty-icon">🌳</div>
+      <div class="preview-empty-title">Skill Tree</div>
+      <div class="preview-empty-desc">点击 Skill 查看详情，或搜索快速定位</div>
+    </div>
+  </div>
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-empty">
+      <div style="font-size:48px; margin-bottom:12px; opacity:0.3">📋</div>
+      <div>选择一个 Skill 查看详细信息</div>
+    </div>
+  </div>
+  <canvas id="graphCanvas"></canvas>
+</div>
+
+<div class="mobile-tab-bar" id="mobileTabBar">
+  <button class="mobile-tab active" data-tab="tree">
+    <span class="mobile-tab-icon">📂</span>
+    <span>技能</span>
+  </button>
+  <button class="mobile-tab" data-tab="favorites">
+    <span class="mobile-tab-icon">⭐</span>
+    <span>收藏</span>
+  </button>
+  <button class="mobile-tab" data-tab="overview">
+    <span class="mobile-tab-icon">📊</span>
+    <span>总览</span>
+  </button>
+  <button class="mobile-tab" data-tab="detail">
+    <span class="mobile-tab-icon">📋</span>
+    <span>详情</span>
+  </button>
+</div>
+
+<div class="shortcuts-overlay" id="shortcutsOverlay">
+  <div class="shortcuts-panel">
+    <div class="report-header">
+      <div class="shortcuts-title">⌨️ 快捷键</div>
+      <button class="report-close" id="shortcutsClose">×</button>
+    </div>
+    <div class="shortcuts-grid" id="shortcutsGrid"></div>
+  </div>
+</div>
+
+<div class="report-overlay" id="reportOverlay">
+  <div class="report-panel">
+    <div class="report-header">
+      <div class="report-title">📊 Skill 健康度报告</div>
+      <button class="report-close" id="reportClose">×</button>
+    </div>
+    <div id="reportContent"></div>
+  </div>
+</div>
+
+<div class="graph-tooltip" id="graphTooltip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
